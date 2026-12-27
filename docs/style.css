@@ -1,0 +1,65 @@
+@font-face{font-family:Alegreya;font-weight:500;src:url(fonts/alegreya-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-weight:500;font-style:italic;src:url(fonts/alegreya-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(fonts/alegreya-sans-latin-800-normal.woff2) format("woff2");font-display:swap}
+/* Hemlock hills, the river, and mountain laurel for the one accent. The hero and the footer keep their green in both themes. */
+:root{color-scheme:light dark;--hill:#12352c;--river:#a5d5e0;--laurel:#f6afc0;--page:light-dark(#fff,#0b211b);--ink:light-dark(#14261f,#edf4f0);--soft:light-dark(#4b6058,#aac1b8);--band:light-dark(#d9ecf1,#143a45);--link:light-dark(#0a5743,#a9dfcd);--line:light-dark(#b9cfc7,#2b4a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--page);color:var(--ink);font:19px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:25px}
+p{margin:0 0 .8em;max-width:62ch;text-wrap:pretty}p:last-child{margin-bottom:0}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid var(--laurel);outline-offset:3px;border-radius:2px}
+.nw{white-space:nowrap}
+.in{max-width:1160px;margin:0 auto;padding:clamp(52px,8vw,92px) clamp(20px,4vw,40px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#12352c;padding:10px 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* the map */
+.hero{position:relative;background:var(--hill);color:#fff;overflow:hidden}
+.hero a{color:#fff}
+.map{position:relative;height:400px;overflow:hidden}
+.map svg{position:absolute;width:960px;height:540px;left:calc(50% - 540px);top:-108px}
+.floor{fill:#1a4a3d}.high{fill:#0f2d25}.c{fill:none;stroke:#2a5a4b;stroke-width:1.1}.c2{fill:none;stroke:#3c7362;stroke-width:1.7}
+.r{fill:none;stroke:var(--river);stroke-linejoin:round;stroke-linecap:round}.r1{stroke-width:9}.r2{stroke-width:5}
+.rn{font:italic 500 25px Alegreya,Georgia,serif;fill:#cbe9f0;letter-spacing:.06em}
+.tn{font:700 22px "Alegreya Sans",sans-serif;fill:#fff}.home{fill:var(--laurel)}.dot{fill:#fff}.dot.home{fill:var(--laurel);stroke:var(--hill);stroke-width:3}
+nav{display:flex;flex-wrap:wrap;gap:2px 22px;padding:14px clamp(20px,4vw,40px);position:relative;z-index:2}
+nav a{padding:9px 0;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+.who{padding:26px clamp(20px,4vw,40px) 34px;position:relative;z-index:2}
+h1{font-size:clamp(50px,7.2vw,78px);line-height:.92;letter-spacing:-.01em}
+.who p{font-size:22px;line-height:1.32;margin:18px 0 0;max-width:17em}
+@media(max-width:480px){.far{display:none}}
+@media(min-width:900px){
+.hero{min-height:clamp(600px,86vh,920px);display:flex;flex-direction:column}
+.map{position:absolute;inset:0;height:auto}.map svg{width:100%;height:100%;left:0;top:0}
+nav{gap:2px 28px;width:100%;max-width:1240px;margin:0 auto}
+.who{margin:auto auto auto max(0px,calc(50% - 620px));padding-block:20px 60px}.who p{max-width:14em}}
+/* about */
+.about{display:grid;gap:34px clamp(34px,6vw,80px)}
+blockquote{margin:0;font:500 clamp(29px,4.1vw,44px)/1.16 Alegreya,Georgia,serif;text-wrap:balance}
+@media(min-width:820px){.about{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}}
+/* the book */
+.book{background:var(--hill);color:#fff}.book a{color:#fff}
+.book .in{display:grid;gap:30px clamp(30px,6vw,84px);align-items:center}
+.book img{display:block;width:min(100%,290px);height:auto;border-radius:3px;box-shadow:0 18px 46px #0008}
+.book .sub{font-size:23px;line-height:1.3;margin:14px 0 20px;color:#dcebe5}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:22px}.go a{font-weight:700;padding:10px 0}
+@media(min-width:720px){.book .in{grid-template-columns:290px minmax(0,1fr)}}
+/* the work */
+.work{background:var(--band)}
+.work ul{list-style:none;margin:34px 0 0;padding:0}
+.work li{border-top:2px solid var(--ink);padding:20px 0 24px;display:grid;gap:4px 34px}
+.work h3 a{color:inherit;text-decoration-thickness:2px}
+@media(min-width:760px){.work li{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:baseline}}
+/* before */
+.steps{margin:34px 0 0;display:grid;gap:30px}
+.steps>div{display:grid;gap:6px 34px}.steps dt{font:500 italic 27px/1.2 Alegreya,Georgia,serif;color:var(--soft)}.steps dd{margin:0}.steps h3{margin-bottom:8px}
+@media(min-width:760px){.steps>div{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}}
+/* contact and foot */
+.contact{border-top:2px solid var(--line)}
+.contact h2{margin-bottom:18px}
+footer{background:var(--hill);color:#dcebe5;font-size:16px}footer .in{padding-block:34px}footer a{color:#fff}
